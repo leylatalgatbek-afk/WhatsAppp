@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WhatsApp Desktop Clone</title>
+
+    <!-- ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: #0f1418;
+        height: 100vh;
+        color: #e9edef;
+      }
+
+      .app {
+        display: flex;
+        height: 100vh;
+      }
+
+      /* LEFT BAR */
+      .left-bar {
+        width: 60px;
+        background: #1f1f1f;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 0;
+        gap: 18px;
+      }
+
+      .left-bar i {
+        font-size: 20px;
+        color: #aebac1;
+        cursor: pointer;
+      }
+
+      .left-bar i.active {
+        color: #00a884;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 360px;
+        background: #111b21;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid #222d34;
+      }
+
+      .sidebar-header {
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+      }
+
+      .sidebar-header i {
+        color: #aebac1;
+        margin-left: 15px;
+        cursor: pointer;
+      }
+
+      /* SEARCH */
+      .search {
+        padding: 10px 16px;
+        position: relative;
+      }
+
+      .search input {
+        width: 100%;
+        padding: 10px 35px;
+        border-radius: 8px;
+        border: none;
+        background: #202c33;
+        color: white;
+        outline: none;
+      }
+
+      .search i {
+        position: absolute;
+        left: 26px;
+        top: 18px;
+        color: #8696a0;
+      }
+
+      /* FILTERS */
+      .filters {
+        display: flex;
+        gap: 8px;
+        padding: 8px 16px;
+      }
+
+      .filters span {
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #202c33;
+        font-size: 13px;
+        cursor: pointer;
+        color: #aebac1;
+      }
+
+      .filters span.active {
+        background: #005c4b;
+        color: #e9edef;
+      }
+
+      /* CHAT LIST */
+      .chat-list {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .chat {
+        display: flex;
+        padding: 12px 16px;
+        gap: 12px;
+        cursor: pointer;
+      }
+
+      .chat:hover {
+        background: #202c33;
+      }
+
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #2a3942;
+      }
+
+      .chat-info {
+        flex: 1;
+      }
+
+      .chat-top {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .time {
+        font-size: 12px;
+        color: #8696a0;
+      }
+
+      .last-msg {
+        font-size: 13px;
+        color: #8696a0;
+        margin-top: 4px;
+      }
+
+      /* MAIN */
+      .main {
+        flex: 1;
+        background: linear-gradient(180deg, #1f262b, #0f1418);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #8696a0;
+      }
+
+      /* POPUP MENUS */
+      .popup {
+        position: absolute;
+        top: 55px;
+        right: 16px;
+        background: #233138;
+        border-radius: 8px;
+        width: 190px;
+        display: none;
+        flex-direction: column;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+      }
+
+      .popup div {
+        padding: 12px;
+        cursor: pointer;
+      }
+
+      .popup div:hover {
+        background: #2a3942;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- LEFT -->
+      <div class="left-bar">
+        <i class="fa-solid fa-comment active"></i>
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-users"></i>
+        <i class="fa-solid fa-gear"></i>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h2>Чаты</h2>
+          <div>
+            <i id="plusBtn" class="fa-solid fa-plus"></i>
+            <i id="dotsBtn" class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+
+          <!-- PLUS MENU -->
+          <div id="plusMenu" class="popup">
+            <div>➕ Новый чат</div>
+            <div>👥 Новая группа</div>
+          </div>
+
+          <!-- DOTS MENU -->
+          <div id="dotsMenu" class="popup">
+            <div>⚙ Настройки</div>
+            <div>🚪 Выйти</div>
+          </div>
+        </div>
+
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Поиск или новый чат" />
+        </div>
+
+        <div class="filters">
+          <span class="active">Все</span>
+          <span>Непрочитанные</span>
+          <span>Группы</span>
+        </div>
+
+        <div class="chat-list">
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Қанат Ағай 💪</span>
+                <span class="time">08:18</span>
+              </div>
+              <div class="last-msg">✔✔ 0:05</div>
+            </div>
+          </div>
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Айдана 🌸</span>
+                <span class="time">09:02</span>
+              </div>
+              <div class="last-msg">Қалайсың?</div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Frontend Group 💻</span>
+                <span class="time">Вчера</span>
+              </div>
+              <div class="last-msg">
+                <i class="fa-regular fa-image"></i> Фото
+              </div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Аружан ✨</span>
+                <span class="time">Вчера</span>
+              </div>
+              <div class="last-msg">✔✔ Ок</div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Web Students 👥</span>
+                <span class="time">Пн</span>
+              </div>
+              <div class="last-msg">
+                <i class="fa-solid fa-check"></i> Жіберілді
+              </div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Beka</span>
+                <span class="time">Вс</span>
+              </div>
+              <div class="last-msg">ok</div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>2f1 girls with abla👥</span>
+                <span class="time">Пн</span>
+              </div>
+              <div class="last-msg">
+                <i class="fa-solid fa-check"></i> Kelynder
+              </div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Abla</span>
+                <span class="time">Вс</span>
+              </div>
+              <div class="last-msg">10 минутта барам</div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Апамнын кызы</span>
+                <span class="time">Пн</span>
+              </div>
+              <div class="last-msg">
+                <i class="fa-solid fa-check"></i>Барам келесы апта
+              </div>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="avatar"></div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <span>Инабат</span>
+                <span class="time">Вс</span>
+              </div>
+              <div class="last-msg">10шы турсын сен</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">Выберите чат</div>
+    </div>
+
+    <script>
+      const plusBtn = document.getElementById("plusBtn");
+      const dotsBtn = document.getElementById("dotsBtn");
+      const plusMenu = document.getElementById("plusMenu");
+      const dotsMenu = document.getElementById("dotsMenu");
+
+      plusBtn.onclick = (e) => {
+        e.stopPropagation();
+        plusMenu.style.display =
+          plusMenu.style.display === "flex" ? "none" : "flex";
+        dotsMenu.style.display = "none";
+      };
+
+      dotsBtn.onclick = (e) => {
+        e.stopPropagation();
+        dotsMenu.style.display =
+          dotsMenu.style.display === "flex" ? "none" : "flex";
+        plusMenu.style.display = "none";
+      };
+
+      document.body.onclick = () => {
+        plusMenu.style.display = "none";
+        dotsMenu.style.display = "none";
+      };
+    </script>
+  </body>
+</html>
